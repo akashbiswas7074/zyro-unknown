@@ -156,7 +156,7 @@ export default function Hero() {
                                     {/* Apply with Devfolio Button */}
                                     <div
                                         className="apply-button"
-                                        data-hackathon-slug="YOUR-HACKATHON-SLUG"
+                                        data-hackathon-slug="zyro27"
                                         data-button-theme="dark"
                                         style={{ height: '44px', width: '312px' }}
                                     />
