@@ -148,15 +148,12 @@ export default function PartnersSection() {
                             {/* Row 1 */}
                             <div className="mb-8 overflow-hidden">
                                 <motion.div
-                                    className="flex gap-16 items-center justify-center"
+                                    className="flex gap-16 items-center justify-start"
                                     animate={{ x: -currentIndex * 300 }}
                                     transition={{ duration: 0.5, ease: 'easeInOut' }}
                                 >
-                                    {row1.map((partner, index) => (
-                                        <div
-                                            key={`row1-${partner.id}`}
-                                            className="flex-shrink-0 w-48 h-24 flex items-center justify-center"
-                                        >
+                                    {row1.map((partner) => {
+                                        const card = partner.hoverUrl ? (
                                             <div
                                                 className="relative w-full h-full flex items-center justify-center rounded-lg border border-gray-700/50 bg-black/40 backdrop-blur-sm p-4"
                                                 style={{
@@ -165,28 +162,88 @@ export default function PartnersSection() {
                                             >
                                                 <Image
                                                     src={partner.url}
-                                                    alt={partner.sponsor}
+                                                    alt={partner.alt || partner.sponsor}
+                                                    fill
+                                                    className="object-contain opacity-70 group-hover:opacity-0 transition-opacity duration-300 filter grayscale p-4"
+                                                />
+                                                <Image
+                                                    src={partner.hoverUrl}
+                                                    alt=""
+                                                    aria-hidden="true"
+                                                    fill
+                                                    className="object-contain opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-4"
+                                                />
+                                            </div>
+                                        ) : (
+                                            <div
+                                                className="relative w-full h-full flex items-center justify-center rounded-lg border border-gray-700/50 bg-black/40 backdrop-blur-sm p-4"
+                                                style={{
+                                                    background: 'rgba(66, 65, 65, 0.6)',
+                                                }}
+                                            >
+                                                <Image
+                                                    src={partner.url}
+                                                    alt={partner.alt || partner.sponsor}
                                                     fill
                                                     className="object-contain opacity-70 hover:opacity-100 transition-opacity filter grayscale hover:grayscale-0 p-3"
                                                 />
                                             </div>
-                                        </div>
-                                    ))}
+                                        );
+
+                                        return (
+                                            <div
+                                                key={`row1-${partner.id}`}
+                                                className="group flex-shrink-0 w-48 h-24 flex items-center justify-center"
+                                            >
+                                                {partner.href ? (
+                                                    <a
+                                                        href={partner.href}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className="w-full h-full block"
+                                                        aria-label={partner.sponsor}
+                                                    >
+                                                        {card}
+                                                    </a>
+                                                ) : (
+                                                    card
+                                                )}
+                                            </div>
+                                        );
+                                    })}
                                 </motion.div>
                             </div>
 
                             {/* Row 2 */}
                             <div className="overflow-hidden">
                                 <motion.div
-                                    className="flex gap-16 items-center justify-center"
+                                    className="flex gap-16 items-center justify-start"
                                     animate={{ x: -currentIndex * 300 }}
                                     transition={{ duration: 0.5, ease: 'easeInOut' }}
                                 >
-                                    {row2.map((partner, index) => (
-                                        <div
-                                            key={`row2-${partner.id}`}
-                                            className="flex-shrink-0 w-48 h-24 flex items-center justify-center"
-                                        >
+                                    {row2.map((partner) => {
+                                        const card = partner.hoverUrl ? (
+                                            <div
+                                                className="relative w-full h-full flex items-center justify-center rounded-lg border border-gray-700/50 bg-black/40 backdrop-blur-sm p-4"
+                                                style={{
+                                                    background: 'rgba(66, 65, 65, 0.6)',
+                                                }}
+                                            >
+                                                <Image
+                                                    src={partner.url}
+                                                    alt={partner.alt || partner.sponsor}
+                                                    fill
+                                                    className="object-contain opacity-70 group-hover:opacity-0 transition-opacity duration-300 filter grayscale p-4"
+                                                />
+                                                <Image
+                                                    src={partner.hoverUrl}
+                                                    alt=""
+                                                    aria-hidden="true"
+                                                    fill
+                                                    className="object-contain opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-4"
+                                                />
+                                            </div>
+                                        ) : (
                                             <div
                                                 className="relative w-full h-full flex items-center justify-center rounded-lg border border-gray-700/50 bg-black/40 backdrop-blur-sm p-4"
                                                 style={{
@@ -195,13 +252,34 @@ export default function PartnersSection() {
                                             >
                                                 <Image
                                                     src={partner.url}
-                                                    alt={partner.sponsor}
+                                                    alt={partner.alt || partner.sponsor}
                                                     fill
                                                     className="object-contain opacity-70 hover:opacity-100 transition-opacity filter grayscale hover:grayscale-0 p-3"
                                                 />
                                             </div>
-                                        </div>
-                                    ))}
+                                        );
+
+                                        return (
+                                            <div
+                                                key={`row2-${partner.id}`}
+                                                className="group flex-shrink-0 w-48 h-24 flex items-center justify-center"
+                                            >
+                                                {partner.href ? (
+                                                    <a
+                                                        href={partner.href}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className="w-full h-full block"
+                                                        aria-label={partner.sponsor}
+                                                    >
+                                                        {card}
+                                                    </a>
+                                                ) : (
+                                                    card
+                                                )}
+                                            </div>
+                                        );
+                                    })}
                                 </motion.div>
                             </div>
                         </div>

@@ -4,9 +4,20 @@ export interface Partner {
     id: number;
     sponsor: string;
     url: string;
+    alt?: string;
+    href?: string;
+    hoverUrl?: string;
 }
 
 export const SPONSORS: Partner[] = [
+    {
+        id: 0,
+        sponsor: 'Devfolio',
+        alt: 'DEVFOLIO LOGO',
+        url: '/devfolio-white.svg',
+        hoverUrl: '/devfolio-colored.svg',
+        href: 'https://devfolio.co/',
+    },
     {
         id: 1,
         sponsor: 'Online media partner',

@@ -79,7 +79,7 @@ export default function Hero() {
             >
                 <div className="grid lg:grid-cols-2 gap-12 items-center">
                     {/* Left Content */}
-                    <div className="flex flex-col min-h-[calc(100vh-160px)] md:min-h-0 space-y-8 lg:pt-0 pt-6">
+                    <div className="flex flex-col min-h-[calc(100vh-160px)] md:min-h-0 space-y-4 lg:pt-0 pt-6">
                         {/* Logo Container - Big and centered on mobile */}
                         <div className="flex flex-col items-center lg:items-start text-center lg:text-left space-y-6">
                             <motion.div
@@ -153,25 +153,13 @@ export default function Hero() {
 
 
 
+                                    {/* Apply with Devfolio Button */}
                                     <div
-    className="relative group cursor-pointer w-full sm:w-64"
-    style={{ filter: 'drop-shadow(0 0 5px rgba(0, 224, 143, 0.2))' }}
-    onClick={() => window.open("https://www.namespace.world/events/256WHF", "_blank")}
->
-    <div 
-        className="p-[1px] bg-[#00E08F] transition-all duration-300 group-hover:shadow-[0_0_15px_rgba(0,224,143,0.4)]"
-        style={{ clipPath: 'polygon(20px 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 20px 100%, 0 50%)' }}
-    >
-        <div
-            className="relative flex items-center justify-center px-10 py-5 bg-black/80 backdrop-blur-md transition-colors duration-300 group-hover:bg-[#00E08F]/20"
-            style={{ clipPath: 'polygon(20px 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 20px 100%, 0 50%)' }}
-        >
-            <span className="text-[#00E08F] font-bold text-xl tracking-wide uppercase group-hover:text-white transition-colors">
-                Register Now
-            </span>
-        </div>
-    </div>
-</div>
+                                        className="apply-button"
+                                        data-hackathon-slug="YOUR-HACKATHON-SLUG"
+                                        data-button-theme="dark"
+                                        style={{ height: '44px', width: '312px' }}
+                                    />
 
 
                                     {/* Download Brochure Button */}
